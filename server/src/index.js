@@ -1,13 +1,17 @@
 import cors from "cors";
 import express from "express";
 import { assertConfig, config } from "./config.js";
-import { searchItems } from "./ebayBrowse.js";
-import { getApplicationAccessToken, invalidateTokenCache } from "./ebayAuth.js";
+import { searchItems } from "./ebay.js";
 
 assertConfig();
 
 const app = express();
 app.use(cors({ origin: true }));
+
+const upstreamErrors = {
+  OAUTH_FAILED: { code: "AUTH_ERROR", fallback: "Failed to obtain eBay access token." },
+  EBAY_API_ERROR: { code: "EBAY_API_ERROR", fallback: "eBay API request failed." },
+};
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
@@ -50,25 +54,16 @@ app.get("/search", async (req, res) => {
   }
 
   try {
-    const payload = await searchItems(q, { limit, offset });
-    res.json(payload);
+    res.json(await searchItems(q, { limit, offset }));
   } catch (err) {
-    const status = err.status && err.status >= 400 && err.status < 600 ? err.status : 502;
-
-    if (err.code === "OAUTH_FAILED") {
+    const mapped = upstreamErrors[err.code];
+    if (mapped) {
+      const status =
+        err.status >= 400 && err.status < 600 ? err.status : 502;
       return res.status(status).json({
         error: {
-          code: "AUTH_ERROR",
-          message: err.message || "Failed to obtain eBay access token.",
-        },
-      });
-    }
-
-    if (err.code === "EBAY_API_ERROR") {
-      return res.status(status).json({
-        error: {
-          code: "EBAY_API_ERROR",
-          message: err.message || "eBay API request failed.",
+          code: mapped.code,
+          message: err.message || mapped.fallback,
         },
       });
     }
@@ -81,10 +76,6 @@ app.get("/search", async (req, res) => {
       },
     });
   }
-});
-
-getApplicationAccessToken().catch(() => {
-  invalidateTokenCache();
 });
 
 app.listen(config.port, () => {
