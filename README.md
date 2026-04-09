@@ -89,8 +89,3 @@ Add GitHub user [**jshah11**](https://github.com/jshah11) as a collaborator on y
 - **Monorepo with npm workspaces** keeps one `npm install` and a single `npm run dev` story; alternatives like a Next.js app would merge UI and API but weren’t necessary here.
 - **Listing URLs** prefer `itemWebUrl`, then `legacyItemId`, then parsing the REST `itemId` middle segment so cards usually link to the real View Item page even when some fields are omitted.
 - **With more time**: pagination controls wired to `offset`/`limit`, structured logging and request IDs, rate limiting, integration tests with mocked eBay responses, optional `express.static` serving of `client/dist` for one-process demos, and tighter typing (TypeScript) end to end.
-
-## References
-
-- [Browse API: search](https://developer.ebay.com/api-docs/buy/browse/resources/item_summary/methods/search)
-- [OAuth client credentials](https://developer.ebay.com/api-docs/static/oauth-client-credentials-grant.html)

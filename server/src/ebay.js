@@ -1,6 +1,21 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { config } from "./config.js";
 
 const DEFAULT_LIMIT = 20;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const MOCK_DATA_PATH = path.join(__dirname, "..", "data", "mock-search.json");
+
+let mockDataCache = null;
+
+async function loadMockSearchPayload() {
+  if (mockDataCache) return mockDataCache;
+  const raw = await readFile(MOCK_DATA_PATH, "utf8");
+  mockDataCache = JSON.parse(raw);
+  return mockDataCache;
+}
+
 const TOKEN_SKEW_MS = 60_000;
 
 let tokenCache = null;
@@ -92,6 +107,22 @@ function listingUrl(item) {
 export async function searchItems(keyword, opts = {}) {
   const limit = Math.min(Math.max(Number(opts.limit) || DEFAULT_LIMIT, 1), 50);
   const offset = Math.max(Number(opts.offset) || 0, 0);
+
+  if (config.mockEbay) {
+    const payload = await loadMockSearchPayload();
+    const all = Array.isArray(payload.items) ? payload.items : [];
+    const slice = all.slice(offset, offset + limit);
+    return {
+      queryMeta: {
+        totalHint: all.length,
+        limit,
+        offset,
+        hasMore: offset + slice.length < all.length,
+      },
+      autoCorrectedQuery: payload.autoCorrectedQuery ?? null,
+      items: slice,
+    };
+  }
 
   const qs = new URLSearchParams({
     q: keyword,

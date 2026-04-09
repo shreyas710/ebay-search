@@ -4,6 +4,9 @@ import { assertConfig, config } from "./config.js";
 import { searchItems } from "./ebay.js";
 
 assertConfig();
+if (config.mockEbay) {
+  console.log("EBAY_MOCK: serving search results from server/data/mock-search.json");
+}
 
 const app = express();
 app.use(cors({ origin: true }));

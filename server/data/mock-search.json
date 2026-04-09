@@ -1,0 +1,50 @@
+{
+  "autoCorrectedQuery": null,
+  "items": [
+    {
+      "id": "v1|MOCK001|0",
+      "title": "Sony WH-1000XM5 Wireless Noise Canceling Headphones — Black",
+      "price": { "value": "348.00", "currency": "USD" },
+      "condition": "New",
+      "conditionId": "1000",
+      "imageUrl": "https://picsum.photos/seed/ebay-mock-1/400/400",
+      "listingUrl": "https://www.ebay.com/itm/mock-headphones-001"
+    },
+    {
+      "id": "v1|MOCK002|0",
+      "title": "Apple AirPods Pro (2nd Gen) with MagSafe Case USB‑C",
+      "price": { "value": "199.99", "currency": "USD" },
+      "condition": "New",
+      "conditionId": "1000",
+      "imageUrl": "https://picsum.photos/seed/ebay-mock-2/400/400",
+      "listingUrl": "https://www.ebay.com/itm/mock-airpods-002"
+    },
+    {
+      "id": "v1|MOCK003|0",
+      "title": "Logitech MX Master 3S Wireless Mouse — Graphite",
+      "price": { "value": "99.99", "currency": "USD" },
+      "condition": "Used",
+      "conditionId": "3000",
+      "imageUrl": "https://picsum.photos/seed/ebay-mock-3/400/400",
+      "listingUrl": "https://www.ebay.com/itm/mock-mouse-003"
+    },
+    {
+      "id": "v1|MOCK004|0",
+      "title": "Nintendo Switch OLED Console White (with dock) — Open box",
+      "price": { "value": "289.00", "currency": "USD" },
+      "condition": "Open box",
+      "conditionId": "1500",
+      "imageUrl": "https://picsum.photos/seed/ebay-mock-4/400/400",
+      "listingUrl": "https://www.ebay.com/itm/mock-switch-004"
+    },
+    {
+      "id": "v1|MOCK005|0",
+      "title": "Kindle Paperwhite 11th Gen 16GB — Ad-Supported",
+      "price": { "value": "139.99", "currency": "USD" },
+      "condition": "Refurbished",
+      "conditionId": "2000",
+      "imageUrl": "https://picsum.photos/seed/ebay-mock-5/400/400",
+      "listingUrl": "https://www.ebay.com/itm/mock-kindle-005"
+    }
+  ]
+}
