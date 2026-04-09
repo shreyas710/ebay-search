@@ -3,10 +3,6 @@ import { getApplicationAccessToken, invalidateTokenCache } from "./ebayAuth.js";
 
 const DEFAULT_LIMIT = 20;
 
-/**
- * @param {string} keyword
- * @param {{ limit?: number; offset?: number }} [opts]
- */
 export async function searchItems(keyword, opts = {}) {
   const limit = Math.min(Math.max(Number(opts.limit) || DEFAULT_LIMIT, 1), 50);
   const offset = Math.max(Number(opts.offset) || 0, 0);
@@ -46,17 +42,12 @@ export async function searchItems(keyword, opts = {}) {
     );
     err.status = res.status;
     err.code = "EBAY_API_ERROR";
-    err.details = data;
     throw err;
   }
 
   return normalizeSearchResponse(data, { limit, offset });
 }
 
-/**
- * @param {any} raw
- * @param {{ limit: number; offset: number }} page
- */
 function normalizeSearchResponse(raw, page) {
   const summaries = Array.isArray(raw.itemSummaries) ? raw.itemSummaries : [];
 
@@ -97,7 +88,6 @@ function resolveListingUrl(item) {
   return null;
 }
 
-/** REST item ids look like `v1|123456789012|0`; middle segment is the classic listing id. */
 function legacyIdFromRestItemId(itemId) {
   if (!itemId || typeof itemId !== "string") return null;
   const parts = itemId.split("|");

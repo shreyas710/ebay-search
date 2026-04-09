@@ -8,15 +8,11 @@ assertConfig();
 
 const app = express();
 app.use(cors({ origin: true }));
-app.use(express.json());
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
 });
 
-/**
- * GET /search?q=keyword&limit=20&offset=0
- */
 app.get("/search", async (req, res) => {
   const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
 
@@ -87,7 +83,6 @@ app.get("/search", async (req, res) => {
   }
 });
 
-/** Warm OAuth cache on startup so the first search is faster. */
 getApplicationAccessToken().catch(() => {
   invalidateTokenCache();
 });

@@ -1,13 +1,9 @@
 import { config } from "./config.js";
 
-/** @type {{ accessToken: string; expiresAtMs: number } | null} */
 let cache = null;
 
 const TOKEN_SKEW_MS = 60_000;
 
-/**
- * Returns a valid application access token, refreshing when near expiry.
- */
 export async function getApplicationAccessToken() {
   const now = Date.now();
   if (cache && cache.expiresAtMs > now + TOKEN_SKEW_MS) {
@@ -55,7 +51,6 @@ export async function getApplicationAccessToken() {
   return cache.accessToken;
 }
 
-/** Clears cached token (e.g. after a 401 from Browse API). */
 export function invalidateTokenCache() {
   cache = null;
 }
